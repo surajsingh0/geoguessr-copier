@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoGuessr Image Copier</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" />
+          <path d="M2 12h20M12 2c-2.5 3-4 7-4 10s1.5 7 4 10c2.5-3 4-7 4-10s-1.5-7-4-10z" stroke="currentColor"
+            stroke-width="1.5" />
+        </svg>
+      </div>
+      <h1>GeoGuessr Copier</h1>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot"></span>
+      <span class="status-text">Ready to capture</span>
+    </div>
+
+    <!-- Clean Mode Toggle -->
+    <div class="toggle-section">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Clean Capture</span>
+          <span class="toggle-desc">Hide UI overlays (map, compass, logo)</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="hideUIToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="captureBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span>Capture Round</span>
+      </button>
+
+      <button class="btn btn-secondary" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+        </svg>
+        <span>Copy to Clipboard</span>
+      </button>
+
+      <button class="btn btn-secondary" id="downloadBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span>Download Image</span>
+      </button>
+    </div>
+
+    <div class="preview-section" id="previewSection">
+      <h3>Preview</h3>
+      <div class="preview-container">
+        <img id="previewImage" alt="Captured preview" />
+        <div class="preview-placeholder" id="previewPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>No capture yet</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcut-hint">
+      <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> to quick capture
+    </div>
+
+    <div class="footer">
+      <span class="version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
